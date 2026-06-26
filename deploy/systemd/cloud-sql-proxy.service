@@ -1,0 +1,39 @@
+[Unit]
+Description=Cloud SQL Auth Proxy — apigee-portal-drupal-hml
+After=network.target
+Wants=network.target
+
+# Phase 6 Wave 11.1 — proxy local para MySQL HML existente (compartilhado
+# com Drupal durante transição). BFF Node conecta em 127.0.0.1:3306.
+
+[Service]
+Type=simple
+User=appuser
+Group=appuser
+WorkingDirectory=/opt/cloud-sql-proxy
+
+# Binário: download de github.com/GoogleCloudPlatform/cloud-sql-proxy releases.
+# Instalar em /usr/local/bin/cloud-sql-proxy (chmod 0755).
+ExecStart=/usr/local/bin/cloud-sql-proxy \
+  --port 3306 \
+  --address 127.0.0.1 \
+  --auto-iam-authn \
+  prj-apigee-diag-hml:us-central1:apigee-portal-drupal-hml
+
+# Credentials via Workload Identity (preferred) OR SA key file:
+# Environment=GOOGLE_APPLICATION_CREDENTIALS=/etc/devportal-next/sa-cloudsql.json
+
+Restart=on-failure
+RestartSec=10
+StartLimitInterval=300
+StartLimitBurst=5
+
+NoNewPrivileges=true
+PrivateTmp=true
+
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=cloud-sql-proxy
+
+[Install]
+WantedBy=multi-user.target

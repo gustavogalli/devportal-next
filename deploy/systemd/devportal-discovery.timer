@@ -1,0 +1,15 @@
+[Unit]
+Description=DASA Portal — agenda o Apigee Discovery cron (a cada 60min)
+# Fase 6 — substitui o cron + ApigeeDiscoverySyncWorker do Drupal por um timer
+# systemd na VM HML. Intervalo >= 900s recomendado; padrão 60min.
+
+[Timer]
+# 10min após o boot e depois a cada 60min.
+OnBootSec=10min
+OnUnitActiveSec=60min
+# Recupera execuções perdidas (VM suspensa/reboot).
+Persistent=true
+Unit=devportal-discovery.service
+
+[Install]
+WantedBy=timers.target

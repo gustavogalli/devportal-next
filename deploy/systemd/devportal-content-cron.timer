@@ -1,0 +1,16 @@
+[Unit]
+Description=DASA Portal — agenda a publicação de conteúdo agendado (a cada 5min)
+# Bloco 1 (workflow/moderação) — verifica conteúdo agendado vencido a cada 5min
+# na VM HML. A visibilidade pública de agendados-vencidos já é lazy no store; este
+# timer apenas materializa a transição scheduled→published (idempotente).
+
+[Timer]
+# 5min após o boot e depois a cada 5min (granularidade de publicação agendada).
+OnBootSec=5min
+OnUnitActiveSec=5min
+# Recupera execuções perdidas (VM suspensa/reboot).
+Persistent=true
+Unit=devportal-content-cron.service
+
+[Install]
+WantedBy=timers.target

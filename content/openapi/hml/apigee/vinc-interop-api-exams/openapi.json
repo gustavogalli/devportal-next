@@ -1,0 +1,232 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "VINC Interop API Exams",
+    "version": "1.0.0",
+    "description": "API de interoperabilidade de exames/laudos publicada no Apigee HML."
+  },
+  "servers": [
+    {
+      "url": "https://api-gateway-01-hml.dasa.com.br",
+      "description": "Apigee HML gateway"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Laudos",
+      "description": "API de interoperabilidade de exames/laudos publicada no Apigee HML."
+    }
+  ],
+  "security": [
+    {
+      "bearerAuth": [],
+      "apiKey": []
+    }
+  ],
+  "paths": {
+    "/vinc-interop-api-exams/v2/laudos/base64": {
+      "post": {
+        "tags": [
+          "Laudos"
+        ],
+        "summary": "New route protected by Apigee-issued OAuth2 JWT validation.",
+        "description": "Operacao publicada no proxy Apigee HML vinc-interop-api-exams, revisao 83.",
+        "operationId": "postVincInteropApiExamsVincInteropApiExamsV2LaudosBase64",
+        "parameters": [
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "API key da credencial do app autorizado no Apigee API product."
+          },
+          {
+            "name": "x-clientid",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Identificador do cliente/parceiro encaminhado ao backend."
+          },
+          {
+            "name": "x-traceid",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Identificador de rastreio da chamada."
+          },
+          {
+            "name": "ipaddress",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "IP de origem do parceiro quando exigido pelo contrato ou pela camada de borda."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Resposta de sucesso.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalError"
+          }
+        },
+        "x-apigee-flow": "v2-laudos-base64",
+        "x-apigee-basepath": "/vinc-interop-api-exams",
+        "security": [
+          {
+            "apiKey": [],
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              },
+              "examples": {
+                "payload": {
+                  "value": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      },
+      "apiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "x-api-key"
+      }
+    },
+    "schemas": {
+      "ErrorResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "traceId": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "responses": {
+      "BadRequest": {
+        "description": "Requisicao invalida.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            }
+          }
+        }
+      },
+      "Unauthorized": {
+        "description": "Credencial ausente ou invalida.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            }
+          }
+        }
+      },
+      "Forbidden": {
+        "description": "Credencial sem permissao para o API product/operacao.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            }
+          }
+        }
+      },
+      "NotFound": {
+        "description": "Recurso nao encontrado.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            }
+          }
+        }
+      },
+      "RateLimited": {
+        "description": "Limite de consumo excedido.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            }
+          }
+        }
+      },
+      "InternalError": {
+        "description": "Erro interno controlado pelo gateway/backend.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-dasa-source": "apigee-hml-deployed-bundle",
+  "x-apigee-proxy": "vinc-interop-api-exams",
+  "x-apigee-revision": "83",
+  "x-apigee-products": [
+    {
+      "name": "vinc-interop-api-exams-product",
+      "access": "public"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+-- Corrige o tipo de auth_tokens.user_id.
+--
+-- A 0001 criou user_id como INT UNSIGNED (uid Drupal), mas o BFF usa o UUID do
+-- User como id canônico — o register e o confirmService passam `user.id` (uuid)
+-- ao token store. Com INT, o MysqlTokenStore fazia parseInt(uuid) → número errado
+-- (ex.: "6ce02db2-…" → 6) e o verify-email/reset NUNCA achava o usuário
+-- (findById busca por uuid). Troca para VARCHAR(128) para guardar o uuid.
+--
+-- HML-only; aplicar com a tabela auth_tokens esvaziada (tokens com user_id
+-- inválido do bug devem ser descartados antes). Idempotência: rodar 1x.
+ALTER TABLE auth_tokens MODIFY COLUMN user_id VARCHAR(128) NOT NULL;

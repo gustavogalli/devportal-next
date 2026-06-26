@@ -1,0 +1,890 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "NPAC WebPlatform API MDI",
+    "version": "1.0.0",
+    "description": "API REST de agendamento e orquestracao NPAC WebPlatform MDI publicada no Apigee HML."
+  },
+  "servers": [
+    {
+      "url": "https://api-gateway-01-hml.dasa.com.br",
+      "description": "Apigee HML gateway"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Agendamento",
+      "description": "API REST de agendamento e orquestracao NPAC WebPlatform MDI publicada no Apigee HML."
+    }
+  ],
+  "security": [
+    {
+      "bearerAuth": [],
+      "apiKey": []
+    }
+  ],
+  "paths": {
+    "/webplatform/mdi/auth/refresh": {
+      "post": {
+        "tags": [
+          "Agendamento"
+        ],
+        "summary": "API REST para agendamento e orquestração de fluxos do sistema NPAC WebPlatform MDI. Esta API utiliza Zod como centralizador para validação, tipagem e geração automática de documentação Swagger.",
+        "description": "Operacao publicada no proxy Apigee HML npac-webplatform-api-mdi, revisao 62.",
+        "operationId": "postNpacWebplatformApiMdiWebplatformMdiAuthRefresh",
+        "parameters": [
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "API key da credencial do app autorizado no Apigee API product."
+          },
+          {
+            "name": "x-clientid",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Identificador do cliente/parceiro encaminhado ao backend."
+          },
+          {
+            "name": "x-traceid",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Identificador de rastreio da chamada."
+          },
+          {
+            "name": "ipaddress",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "IP de origem do parceiro quando exigido pelo contrato ou pela camada de borda."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Resposta de sucesso.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalError"
+          }
+        },
+        "x-apigee-flow": "auth-refresh",
+        "x-apigee-basepath": "/webplatform/mdi",
+        "security": [
+          {
+            "apiKey": [],
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              },
+              "examples": {
+                "payload": {
+                  "value": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/webplatform/mdi/available-days": {
+      "get": {
+        "tags": [
+          "Agendamento"
+        ],
+        "summary": "Buscar dias disponíveis para agendamento",
+        "description": "Operacao publicada no proxy Apigee HML npac-webplatform-api-mdi, revisao 62.",
+        "operationId": "getNpacWebplatformApiMdiWebplatformMdiAvailableDays",
+        "parameters": [
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "API key da credencial do app autorizado no Apigee API product."
+          },
+          {
+            "name": "x-clientid",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Identificador do cliente/parceiro encaminhado ao backend."
+          },
+          {
+            "name": "x-traceid",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Identificador de rastreio da chamada."
+          },
+          {
+            "name": "ipaddress",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "IP de origem do parceiro quando exigido pelo contrato ou pela camada de borda."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Resposta de sucesso.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalError"
+          }
+        },
+        "x-apigee-flow": "available-days",
+        "x-apigee-basepath": "/webplatform/mdi",
+        "security": [
+          {
+            "apiKey": [],
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/webplatform/mdi/available-hours": {
+      "get": {
+        "tags": [
+          "Agendamento"
+        ],
+        "summary": "Buscar horários disponíveis para agendamento em um dia específico",
+        "description": "Operacao publicada no proxy Apigee HML npac-webplatform-api-mdi, revisao 62.",
+        "operationId": "getNpacWebplatformApiMdiWebplatformMdiAvailableHours",
+        "parameters": [
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "API key da credencial do app autorizado no Apigee API product."
+          },
+          {
+            "name": "x-clientid",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Identificador do cliente/parceiro encaminhado ao backend."
+          },
+          {
+            "name": "x-traceid",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Identificador de rastreio da chamada."
+          },
+          {
+            "name": "ipaddress",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "IP de origem do parceiro quando exigido pelo contrato ou pela camada de borda."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Resposta de sucesso.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalError"
+          }
+        },
+        "x-apigee-flow": "available-hours",
+        "x-apigee-basepath": "/webplatform/mdi",
+        "security": [
+          {
+            "apiKey": [],
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/webplatform/mdi/schedule/effectivate": {
+      "post": {
+        "tags": [
+          "Agendamento"
+        ],
+        "summary": "Efetivar agendamento",
+        "description": "Operacao publicada no proxy Apigee HML npac-webplatform-api-mdi, revisao 62.",
+        "operationId": "postNpacWebplatformApiMdiWebplatformMdiScheduleEffectivate",
+        "parameters": [
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "API key da credencial do app autorizado no Apigee API product."
+          },
+          {
+            "name": "x-clientid",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Identificador do cliente/parceiro encaminhado ao backend."
+          },
+          {
+            "name": "x-traceid",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Identificador de rastreio da chamada."
+          },
+          {
+            "name": "ipaddress",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "IP de origem do parceiro quando exigido pelo contrato ou pela camada de borda."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Resposta de sucesso.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalError"
+          }
+        },
+        "x-apigee-flow": "schedule-effectivate",
+        "x-apigee-basepath": "/webplatform/mdi",
+        "security": [
+          {
+            "apiKey": [],
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              },
+              "examples": {
+                "payload": {
+                  "value": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/webplatform/mdi/schedule/start": {
+      "post": {
+        "tags": [
+          "Agendamento"
+        ],
+        "summary": "Iniciar fluxo de agendamento",
+        "description": "Operacao publicada no proxy Apigee HML npac-webplatform-api-mdi, revisao 62.",
+        "operationId": "postNpacWebplatformApiMdiWebplatformMdiScheduleStart",
+        "parameters": [
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "API key da credencial do app autorizado no Apigee API product."
+          },
+          {
+            "name": "x-clientid",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Identificador do cliente/parceiro encaminhado ao backend."
+          },
+          {
+            "name": "x-traceid",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Identificador de rastreio da chamada."
+          },
+          {
+            "name": "ipaddress",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "IP de origem do parceiro quando exigido pelo contrato ou pela camada de borda."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Resposta de sucesso.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalError"
+          }
+        },
+        "x-apigee-flow": "schedule-start",
+        "x-apigee-basepath": "/webplatform/mdi",
+        "security": [
+          {
+            "apiKey": [],
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              },
+              "examples": {
+                "payload": {
+                  "value": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/webplatform/mdi/scheduling/{bookingId}": {
+      "delete": {
+        "tags": [
+          "Agendamento"
+        ],
+        "summary": "Delete a scheduling",
+        "description": "Operacao publicada no proxy Apigee HML npac-webplatform-api-mdi, revisao 62.",
+        "operationId": "deleteNpacWebplatformApiMdiWebplatformMdiSchedulingBookingId",
+        "parameters": [
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "API key da credencial do app autorizado no Apigee API product."
+          },
+          {
+            "name": "x-clientid",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Identificador do cliente/parceiro encaminhado ao backend."
+          },
+          {
+            "name": "x-traceid",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Identificador de rastreio da chamada."
+          },
+          {
+            "name": "ipaddress",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "IP de origem do parceiro quando exigido pelo contrato ou pela camada de borda."
+          },
+          {
+            "name": "bookingId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Parametro de rota bookingId."
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Operacao executada sem corpo de resposta."
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalError"
+          }
+        },
+        "x-apigee-flow": "scheduling-bookingId",
+        "x-apigee-basepath": "/webplatform/mdi",
+        "security": [
+          {
+            "apiKey": [],
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/webplatform/mdi/send-prescription": {
+      "post": {
+        "tags": [
+          "Agendamento"
+        ],
+        "summary": "Enviar prescrição médica",
+        "description": "Operacao publicada no proxy Apigee HML npac-webplatform-api-mdi, revisao 62.",
+        "operationId": "postNpacWebplatformApiMdiWebplatformMdiSendPrescription",
+        "parameters": [
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "API key da credencial do app autorizado no Apigee API product."
+          },
+          {
+            "name": "x-clientid",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Identificador do cliente/parceiro encaminhado ao backend."
+          },
+          {
+            "name": "x-traceid",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Identificador de rastreio da chamada."
+          },
+          {
+            "name": "ipaddress",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "IP de origem do parceiro quando exigido pelo contrato ou pela camada de borda."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Resposta de sucesso.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalError"
+          }
+        },
+        "x-apigee-flow": "send-prescription",
+        "x-apigee-basepath": "/webplatform/mdi",
+        "security": [
+          {
+            "apiKey": [],
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              },
+              "examples": {
+                "payload": {
+                  "value": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/webplatform/mdi/units-availability": {
+      "get": {
+        "tags": [
+          "Agendamento"
+        ],
+        "summary": "Consultar disponibilidade de unidades",
+        "description": "Operacao publicada no proxy Apigee HML npac-webplatform-api-mdi, revisao 62.",
+        "operationId": "getNpacWebplatformApiMdiWebplatformMdiUnitsAvailability",
+        "parameters": [
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "API key da credencial do app autorizado no Apigee API product."
+          },
+          {
+            "name": "x-clientid",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Identificador do cliente/parceiro encaminhado ao backend."
+          },
+          {
+            "name": "x-traceid",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Identificador de rastreio da chamada."
+          },
+          {
+            "name": "ipaddress",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "IP de origem do parceiro quando exigido pelo contrato ou pela camada de borda."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Resposta de sucesso.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalError"
+          }
+        },
+        "x-apigee-flow": "units-availability",
+        "x-apigee-basepath": "/webplatform/mdi",
+        "security": [
+          {
+            "apiKey": [],
+            "bearerAuth": []
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      },
+      "apiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "x-api-key"
+      }
+    },
+    "schemas": {
+      "ErrorResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "traceId": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "responses": {
+      "BadRequest": {
+        "description": "Requisicao invalida.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            }
+          }
+        }
+      },
+      "Unauthorized": {
+        "description": "Credencial ausente ou invalida.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            }
+          }
+        }
+      },
+      "Forbidden": {
+        "description": "Credencial sem permissao para o API product/operacao.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            }
+          }
+        }
+      },
+      "NotFound": {
+        "description": "Recurso nao encontrado.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            }
+          }
+        }
+      },
+      "RateLimited": {
+        "description": "Limite de consumo excedido.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            }
+          }
+        }
+      },
+      "InternalError": {
+        "description": "Erro interno controlado pelo gateway/backend.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-dasa-source": "apigee-hml-deployed-bundle",
+  "x-apigee-proxy": "npac-webplatform-api-mdi",
+  "x-apigee-revision": "62",
+  "x-apigee-products": [
+    {
+      "name": "agendamento-product",
+      "access": "public"
+    }
+  ]
+}

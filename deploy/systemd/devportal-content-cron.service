@@ -1,0 +1,30 @@
+[Unit]
+Description=DASA Portal — Publicação agendada de conteúdo (cron)
+After=network.target devportal-next.service
+Requires=devportal-next.service
+
+# Bloco 1 (workflow/moderação) — promove conteúdo agendado (scheduled) cuja data
+# já passou para publicado, via rota interna de loopback. NÃO há sessão admin no
+# cron; a autorização é o token compartilhado CONTENT_CRON_TOKEN (header
+# x-cron-token), validado por /api/internal/content-cron. HML-only, sem Docker/K8s.
+# O endpoint só responde se o token estiver setado.
+
+[Service]
+Type=oneshot
+User=appuser
+Group=appuser
+
+# CONTENT_CRON_TOKEN vem do mesmo EnvironmentFile do app.
+EnvironmentFile=/etc/devportal-next/env
+
+# POST loopback ao BFF Node (127.0.0.1:3000). --fail garante exit !=0 em HTTP>=400
+# (o timer/journal registra a falha). Timeout defensivo de 60s.
+ExecStart=/usr/bin/curl --fail --silent --show-error --max-time 60 \
+  -X POST http://127.0.0.1:3000/api/internal/content-cron \
+  -H "x-cron-token: ${CONTENT_CRON_TOKEN}"
+
+# Hardening (mesmo perfil do serviço principal).
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true

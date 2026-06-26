@@ -1,0 +1,178 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Keycloak Access Token POC",
+    "version": "1.0.0",
+    "description": "API de suporte para validar access token do Keycloak no ambiente HML."
+  },
+  "servers": [
+    {
+      "url": "https://api-gateway-01-hml.dasa.com.br",
+      "description": "Apigee HML gateway"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Keycloak",
+      "description": "API de suporte para validar access token do Keycloak no ambiente HML."
+    }
+  ],
+  "security": [
+    {
+      "bearerAuth": [],
+      "apiKey": []
+    }
+  ],
+  "paths": {
+    "/keycloak-access-token-poc/validate": {
+      "get": {
+        "tags": [
+          "Keycloak"
+        ],
+        "summary": "Validates a Keycloak access token and returns the normalized identity summary.",
+        "description": "Operacao publicada no proxy Apigee HML keycloak-access-token-poc, revisao 26.",
+        "operationId": "getKeycloakAccessTokenPocKeycloakAccessTokenPocValidate",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Resposta de sucesso.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalError"
+          }
+        },
+        "x-apigee-flow": "ValidateKeycloakAccessToken",
+        "x-apigee-basepath": "/keycloak-access-token-poc",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      },
+      "apiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "x-api-key"
+      }
+    },
+    "schemas": {
+      "ErrorResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "traceId": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "responses": {
+      "BadRequest": {
+        "description": "Requisicao invalida.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            }
+          }
+        }
+      },
+      "Unauthorized": {
+        "description": "Credencial ausente ou invalida.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            }
+          }
+        }
+      },
+      "Forbidden": {
+        "description": "Credencial sem permissao para o API product/operacao.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            }
+          }
+        }
+      },
+      "NotFound": {
+        "description": "Recurso nao encontrado.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            }
+          }
+        }
+      },
+      "RateLimited": {
+        "description": "Limite de consumo excedido.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            }
+          }
+        }
+      },
+      "InternalError": {
+        "description": "Erro interno controlado pelo gateway/backend.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-dasa-source": "apigee-hml-deployed-bundle",
+  "x-apigee-proxy": "keycloak-access-token-poc",
+  "x-apigee-revision": "26",
+  "x-apigee-products": [
+    {
+      "name": "keycloak-access-token-poc-product",
+      "access": "public"
+    }
+  ]
+}

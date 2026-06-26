@@ -1,0 +1,55 @@
+[Unit]
+Description=DASA Portal do Desenvolvedor — Next.js BFF (standalone)
+After=network.target nginx.service cloud-sql-proxy.service
+Requires=network.target
+
+# Phase 6 — substitui Drupal+React legacy na mesma VM `linux-apigee-portal-drupal-hml-001`.
+# NÃO Cloud Run, NÃO Docker (cravado por owner 2026-06-16).
+# Node standalone server.js gerado por `output: "standalone"` em next.config.ts.
+
+[Service]
+Type=simple
+User=appuser
+Group=appuser
+WorkingDirectory=/opt/devportal-next
+
+# Path do Node 26.3.0 — manter alinhado com `.nvmrc` do repo.
+# Em produção: `/usr/local/bin/node` (compilado) OU `/opt/node-26.3.0/bin/node`.
+ExecStart=/usr/local/bin/node server.js
+
+# Environment file — segredos vêm de Secret Manager via gcloud or
+# carregados manualmente. NUNCA commitar .env com valores reais.
+EnvironmentFile=/etc/devportal-next/env
+Environment=NODE_ENV=production
+Environment=PORT=3000
+Environment=HOSTNAME=127.0.0.1
+
+# Restart policy — sempre, mas com backoff exponencial.
+# Big review HIGH-01 fix (2026-06-16): SuccessExitStatus explícito.
+# Exit 0 (clean) + 143 (SIGTERM durante systemctl stop) são "sucessos".
+Restart=on-failure
+RestartSec=5
+StartLimitInterval=300
+StartLimitBurst=5
+SuccessExitStatus=0 143
+
+# Resource limits
+LimitNOFILE=65536
+TasksMax=infinity
+
+# Security hardening — Node não precisa de root.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/devportal-next /var/log/devportal-next /tmp
+ReadOnlyPaths=/etc/devportal-next
+
+# Logging — stdout/stderr vai pra journalctl, depois ingerido por Cloud Ops Agent
+# (mesmo padrão do Drupal atual na VM).
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=devportal-next
+
+[Install]
+WantedBy=multi-user.target

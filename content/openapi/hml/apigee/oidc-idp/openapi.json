@@ -1,0 +1,383 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "OIDC IdP",
+    "version": "1.0.0",
+    "description": "API de suporte OIDC para discovery, JWKS, authorize e token no ambiente HML."
+  },
+  "servers": [
+    {
+      "url": "https://api-gateway-01-hml.dasa.com.br",
+      "description": "Apigee HML gateway"
+    }
+  ],
+  "tags": [
+    {
+      "name": "OIDC",
+      "description": "API de suporte OIDC para discovery, JWKS, authorize e token no ambiente HML."
+    }
+  ],
+  "security": [
+    {
+      "bearerAuth": [],
+      "apiKey": []
+    }
+  ],
+  "paths": {
+    "/oidc/.well-known/openid-configuration": {
+      "get": {
+        "tags": [
+          "OIDC"
+        ],
+        "summary": "Returns the OIDC well-known configuration document.",
+        "description": "Operacao publicada no proxy Apigee HML oidc-idp, revisao 62.",
+        "operationId": "getOidcIdpOidcWellKnownOpenidConfiguration",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Resposta de sucesso.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalError"
+          }
+        },
+        "x-apigee-flow": "OidcDiscovery",
+        "x-apigee-basepath": "/oidc"
+      }
+    },
+    "/oidc/.well-known/jwks.json": {
+      "get": {
+        "tags": [
+          "OIDC"
+        ],
+        "summary": "Returns the JWKS containing the public signing key.",
+        "description": "Operacao publicada no proxy Apigee HML oidc-idp, revisao 62.",
+        "operationId": "getOidcIdpOidcWellKnownJwksJson",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Resposta de sucesso.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalError"
+          }
+        },
+        "x-apigee-flow": "JWKS",
+        "x-apigee-basepath": "/oidc"
+      }
+    },
+    "/oidc/authorize": {
+      "get": {
+        "tags": [
+          "OIDC"
+        ],
+        "summary": "Issues a short-lived mock authorization code (JWT) and redirects.",
+        "description": "Operacao publicada no proxy Apigee HML oidc-idp, revisao 62.",
+        "operationId": "getOidcIdpOidcAuthorize",
+        "parameters": [
+          {
+            "name": "response_type",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Parametro OIDC response_type."
+          },
+          {
+            "name": "client_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Parametro OIDC client_id."
+          },
+          {
+            "name": "redirect_uri",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Parametro OIDC redirect_uri."
+          },
+          {
+            "name": "scope",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Parametro OIDC scope."
+          },
+          {
+            "name": "state",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Parametro OIDC state."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Resposta de sucesso.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalError"
+          }
+        },
+        "x-apigee-flow": "Authorize",
+        "x-apigee-basepath": "/oidc"
+      }
+    },
+    "/oidc/token": {
+      "post": {
+        "tags": [
+          "OIDC"
+        ],
+        "summary": "Catches unsupported grant types on the token endpoint.",
+        "description": "Operacao publicada no proxy Apigee HML oidc-idp, revisao 62.",
+        "operationId": "postOidcIdpOidcToken",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Resposta de sucesso.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalError"
+          }
+        },
+        "x-apigee-flow": "TokenInvalidGrantType",
+        "x-apigee-basepath": "/oidc",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "grant_type",
+                  "client_id",
+                  "client_secret"
+                ],
+                "properties": {
+                  "grant_type": {
+                    "type": "string",
+                    "example": "client_credentials"
+                  },
+                  "client_id": {
+                    "type": "string"
+                  },
+                  "client_secret": {
+                    "type": "string",
+                    "format": "password"
+                  },
+                  "scope": {
+                    "type": "string",
+                    "example": "openid email profile"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      },
+      "apiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "x-api-key"
+      }
+    },
+    "schemas": {
+      "ErrorResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "traceId": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "responses": {
+      "BadRequest": {
+        "description": "Requisicao invalida.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            }
+          }
+        }
+      },
+      "Unauthorized": {
+        "description": "Credencial ausente ou invalida.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            }
+          }
+        }
+      },
+      "Forbidden": {
+        "description": "Credencial sem permissao para o API product/operacao.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            }
+          }
+        }
+      },
+      "NotFound": {
+        "description": "Recurso nao encontrado.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            }
+          }
+        }
+      },
+      "RateLimited": {
+        "description": "Limite de consumo excedido.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            }
+          }
+        }
+      },
+      "InternalError": {
+        "description": "Erro interno controlado pelo gateway/backend.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-dasa-source": "apigee-hml-deployed-bundle",
+  "x-apigee-proxy": "oidc-idp",
+  "x-apigee-revision": "62",
+  "x-apigee-products": [
+    {
+      "name": "oidc-idp-product",
+      "access": "private"
+    }
+  ]
+}
