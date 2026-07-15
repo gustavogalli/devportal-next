@@ -23,6 +23,8 @@ export const routePaths = {
   userProfile: '/user/profile',
   apis: '/apis',
   products: '/products',
+  catalog: '/catalog',
+  terms: '/terms',
   docs: '/docs',
   apps: '/apps',
   portalAdmin: '/portal-admin',

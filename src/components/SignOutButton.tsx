@@ -1,19 +1,22 @@
 'use client'
 
 import { signOut } from 'next-auth/react'
+import { routePaths } from '@/lib/routePaths'
+import { LogoutIcon } from '@/components/icons'
 
-// Phase 5 — SignOutButton.
-// Client Component necessário porque signOut() é imperativo.
-// Redireciona para / após logout (NextAuth limpa cookie JWT).
+// Logout — Client Component (signOut() é imperativo).
+// Redireciona para /signin após o logout (NextAuth limpa o cookie JWT).
+// Renderizado no rodapé da Sidebar interna ("Sair").
 
 export default function SignOutButton() {
   return (
     <button
       type="button"
-      className="button ghost"
-      onClick={() => signOut({ callbackUrl: '/' })}
+      className="internal-logout"
+      onClick={() => signOut({ callbackUrl: routePaths.signIn })}
     >
-      Sair
+      <LogoutIcon size={18} />
+      <span>Sair</span>
     </button>
   )
 }

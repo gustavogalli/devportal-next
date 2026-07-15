@@ -1,63 +1,56 @@
 import type { ReactNode } from 'react'
 import Link from 'next/link'
-import { auth } from '@/auth'
+import { getSession } from '@/lib/auth'
 import { routePaths } from '@/lib/routePaths'
 import Sidebar from '@/components/Sidebar'
-import ThemeToggle from '@/components/ThemeToggle'
-import SignOutButton from '@/components/SignOutButton'
+import InternalHeader from '@/components/InternalHeader'
+import InternalFooter from '@/components/InternalFooter'
 import DasaLogoMark from '@/components/DasaLogoMark'
 
 // Shell auth-aware extraído do root layout (auditoria Next 16 #36).
 //
-// Server Component async: lê a sessão via auth() → shell autenticado (sidebar +
-// header com usuário) ou shell público (header Entrar/Criar conta + footer). O
-// root layout o envolve em <Suspense>, então este await NÃO bloqueia mais o
-// envio do <html>/<head>/<body> — o static shell vai no primeiro byte e este
-// shell faz streaming quando auth() resolve. O markup interno é o mesmo de antes
-// (movido 1:1 do layout): sem mudança visual, só o ponto de streaming.
+// Server Component async: lê a sessão via auth().
+// - Autenticado (telas internas): chrome "Dasa for Developers" — InternalHeader
+//   (logo + ajuda/notificações/avatar) + Sidebar (menu + logout) + InternalFooter,
+//   com o conteúdo da rota no <main id="main-content">.
+// - Público (deslogado): navbar Entrar/Cadastre-se + footer.
+// O root layout o envolve em <Suspense>, então este await NÃO bloqueia o envio do
+// <html>/<head>/<body> — o static shell vai no primeiro byte e este shell faz
+// streaming quando auth() resolve.
 
 export default async function AuthAwareShell({ children }: { children: ReactNode }) {
-  const session = await auth()
+  const session = await getSession()
   const sessionUser = session?.user as
-    | { firstName?: string | null; email?: string | null; roles?: string[] }
+    | {
+        firstName?: string | null
+        lastName?: string | null
+        email?: string | null
+        roles?: string[]
+      }
     | undefined
 
   const isAuthenticated = Boolean(sessionUser)
   const isAdmin = sessionUser?.roles?.includes('administrator') ?? false
 
-  const sidebarUser = isAuthenticated
-    ? {
-        firstName: sessionUser?.firstName ?? null,
-        email: sessionUser?.email ?? '',
-      }
-    : null
+  if (isAuthenticated && sessionUser) {
+    const headerUser = {
+      firstName: sessionUser.firstName ?? null,
+      lastName: sessionUser.lastName ?? null,
+      email: sessionUser.email ?? '',
+    }
 
-  if (isAuthenticated && sidebarUser) {
     return (
-      <div className="site-shell site-shell--auth">
-        <header className="site-header" role="banner">
-          <Link href={routePaths.home} className="brand" aria-label="Developer Portal DASA">
-            <span className="brand-mark" aria-hidden="true">D</span>
-            <span className="brand-text">
-              <strong>Developer Portal</strong>
-              <small>Dasa × Apigee</small>
-            </span>
-          </Link>
+      <div className="internal-shell">
+        <InternalHeader user={headerUser} />
 
-          <div className="header-user">
-            <ThemeToggle />
-            <span className="header-user-name" aria-label="Usuário logado">
-              {sidebarUser.firstName ?? sidebarUser.email}
-            </span>
-            <SignOutButton />
+        <div className="internal-body">
+          <Sidebar isAdmin={isAdmin} />
+          <div className="internal-main">
+            <main className="internal-content" id="main-content" tabIndex={-1}>
+              {children}
+            </main>
+            <InternalFooter />
           </div>
-        </header>
-
-        <div className="shell-body">
-          <Sidebar user={sidebarUser} isAdmin={isAdmin} />
-          <main className="page-frame" id="main-content" tabIndex={-1}>
-            {children}
-          </main>
         </div>
       </div>
     )

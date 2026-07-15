@@ -1,82 +1,93 @@
 'use client'
 
+import type { ComponentType } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { routePaths } from '@/lib/routePaths'
+import SignOutButton from '@/components/SignOutButton'
+import {
+  ApisIcon,
+  ApplicationsIcon,
+  HelpIcon,
+  ProductsIcon,
+  ProfileIcon,
+  TermsIcon,
+  type IconProps,
+} from '@/components/icons'
 
-// Phase 5 — Sidebar.
-// Client Component (usa usePathname para destacar link ativo).
-// Recebe user + isAdmin do Server Component pai (layout.tsx) que leu a sessão.
+// Sidebar interna (telas logadas) — novo design "Dasa for Developers".
+// Client Component (usa usePathname p/ destacar o link ativo). Recebe apenas
+// isAdmin do Server Component pai (AuthAwareShell). O usuário é exibido no
+// cabeçalho (avatar), não mais aqui.
 
-type SidebarUser = {
-  firstName: string | null
-  email: string
-}
-
-type SidebarProps = {
-  user: SidebarUser
-  isAdmin: boolean
-}
-
-type NavItem = { label: string; href: string }
+type NavItem = { label: string; href: string; Icon: ComponentType<IconProps> }
 
 const MAIN_NAV: NavItem[] = [
-  { label: 'Painel', href: routePaths.dashboard },
-  { label: 'Buscar', href: routePaths.search },
-  { label: 'Catálogo de APIs', href: routePaths.apis },
-  { label: 'Meus Apps', href: routePaths.apps },
-  { label: 'Produtos', href: routePaths.products },
-  { label: 'Perfil', href: routePaths.profile },
+  { label: 'Produtos', href: routePaths.catalog, Icon: ProductsIcon },
+  { label: 'Aplicações', href: routePaths.apps, Icon: ApplicationsIcon },
+  { label: 'APIs', href: routePaths.apis, Icon: ApisIcon },
+  { label: 'Perfil', href: routePaths.profile, Icon: ProfileIcon },
+  { label: 'Termos', href: routePaths.terms, Icon: TermsIcon },
+  { label: 'Ajuda', href: routePaths.faq, Icon: HelpIcon },
 ]
 
 const ADMIN_NAV: NavItem[] = [
-  { label: 'Visão Geral Admin', href: routePaths.admin },
-  { label: 'Catálogo Admin', href: '/admin/catalog' },
-  { label: 'Acesso de Parceiros', href: '/admin/partner-access' },
+  { label: 'Visão Geral Admin', href: routePaths.admin, Icon: TermsIcon },
+  { label: 'Catálogo Admin', href: '/admin/catalog', Icon: ProductsIcon },
+  { label: 'Acesso de Parceiros', href: '/admin/partner-access', Icon: ProfileIcon },
 ]
 
-export default function Sidebar({ user, isAdmin }: SidebarProps) {
+type SidebarProps = { isAdmin: boolean }
+
+export default function Sidebar({ isAdmin }: SidebarProps) {
   const pathname = usePathname()
 
-  function navLinkClass(href: string): string {
-    const isActive = pathname === href || (href !== '/' && pathname !== null && pathname.startsWith(href + '/'))
-    return `sidebar-nav-link${isActive ? ' active' : ''}`
+  function isActive(href: string): boolean {
+    return (
+      pathname === href ||
+      (href !== '/' && pathname !== null && pathname.startsWith(href + '/'))
+    )
   }
 
-  const displayName = user.firstName ?? user.email
+  function renderItem({ label, href, Icon }: NavItem) {
+    const active = isActive(href)
+    return (
+      <li key={href}>
+        <Link
+          href={href}
+          className={`internal-nav-link${active ? ' active' : ''}`}
+          aria-current={active ? 'page' : undefined}
+        >
+          <span className="internal-nav-icon" aria-hidden="true">
+            <Icon size={18} />
+          </span>
+          <span>{label}</span>
+        </Link>
+      </li>
+    )
+  }
 
   return (
-    <aside className="site-sidebar" aria-label="Navegação principal">
-      <div className="sidebar-user">
-        <span className="sidebar-user-name">{displayName}</span>
-      </div>
-
-      <nav aria-label="Menu">
-        <ul className="sidebar-nav" role="list">
-          {MAIN_NAV.map((item) => (
-            <li key={item.href}>
-              <Link href={item.href} className={navLinkClass(item.href)}>
-                {item.label}
-              </Link>
-            </li>
-          ))}
+    <aside className="internal-sidebar" aria-label="Navegação principal">
+      <nav className="internal-nav" aria-label="Menu">
+        <p className="internal-nav-label">Menu</p>
+        <ul className="internal-nav-list" role="list">
+          {MAIN_NAV.map(renderItem)}
         </ul>
 
         {isAdmin && (
           <>
-            <p className="sidebar-section-label">Administração</p>
-            <ul className="sidebar-nav" role="list">
-              {ADMIN_NAV.map((item) => (
-                <li key={item.href}>
-                  <Link href={item.href} className={navLinkClass(item.href)}>
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
+            <p className="internal-nav-label">Administração</p>
+            <ul className="internal-nav-list" role="list">
+              {ADMIN_NAV.map(renderItem)}
             </ul>
           </>
         )}
       </nav>
+
+      <div className="internal-sidebar-footer">
+        <SignOutButton />
+      </div>
     </aside>
   )
 }
